@@ -14,6 +14,7 @@ for (const id of order) {
 }
 assert.match(html, /<h1[^>]*>Ankit <span>Joshi<\/span>/)
 assert.match(html, /<img[^>]+alt="Portrait of Ankit Joshi"/)
+assert.match(html, /<img[^>]+alt="University of Louisiana at Lafayette official logo"/)
 assert.match(html, /Register Report, Client Project/)
 assert.doesNotMatch(html, /GPA:|337-832-8283/i)
 assert.match(html, /<link rel="canonical" href="https:\/\/ankit-joshi\.com\.np\/"/)
@@ -24,7 +25,7 @@ assert.equal(graph.find(node => node['@type'] === 'Person')?.name, 'Ankit Joshi'
 assert.equal(graph.find(node => node['@type'] === 'WebSite')?.url, 'https://ankit-joshi.com.np/')
 assert.match(sitemap, /<image:loc>https:\/\/ankit-joshi\.com\.np\/images\/ankit-joshi-1122\.webp<\/image:loc>/)
 assert.match(robots, /Sitemap: https:\/\/ankit-joshi\.com\.np\/sitemap\.xml/)
-for (const asset of ['images/ankit-joshi-1122.webp', 'favicon.ico', 'favicon-16.png', 'favicon-32.png', 'favicon-48.png', 'favicon-96.png', 'apple-touch-icon.png', 'site.webmanifest']) {
+for (const asset of ['images/ankit-joshi-1122.webp', 'ull-lafayette-logo.svg', 'favicon.ico', 'favicon-16.png', 'favicon-32.png', 'favicon-48.png', 'favicon-96.png', 'apple-touch-icon.png', 'site.webmanifest']) {
   assert.ok((await stat(new URL(asset, root))).size > 0, `Missing asset: ${asset}`)
 }
 console.log('Verified static HTML, section order, identity data, sitemap, and portrait assets.')

@@ -20,6 +20,8 @@ test('layouts fit tested viewport widths and project images load', async ({ page
   await page.goto('/')
   expect(await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id))).toEqual(['home', 'about', 'projects', 'skills', 'experience', 'education', 'contact'])
   await expect(page.getByRole('img', { name: 'Portrait of Ankit Joshi' })).toBeVisible()
+  await page.locator('#education').scrollIntoViewIfNeeded()
+  await expect(page.getByRole('img', { name: 'University of Louisiana at Lafayette official logo' })).toBeVisible()
   for (const width of [320, 375, 390, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `overflow at ${width}px`).toBeLessThanOrEqual(width)
