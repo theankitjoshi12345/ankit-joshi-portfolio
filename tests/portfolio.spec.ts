@@ -4,7 +4,7 @@ test('light first visit, theme persistence, navigation, and mobile menu', async 
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   await expect(page.getByRole('heading', { name: /Ankit Joshi/ })).toBeVisible()
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click()
+  await page.getByRole('button', { name: 'Toggle color theme' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
@@ -18,6 +18,8 @@ test('light first visit, theme persistence, navigation, and mobile menu', async 
 
 test('layouts fit tested viewport widths and project images load', async ({ page }) => {
   await page.goto('/')
+  expect(await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id))).toEqual(['home', 'about', 'projects', 'skills', 'experience', 'education', 'contact'])
+  await expect(page.getByRole('img', { name: 'Portrait of Ankit Joshi' })).toBeVisible()
   for (const width of [320, 375, 390, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `overflow at ${width}px`).toBeLessThanOrEqual(width)
@@ -27,6 +29,14 @@ test('layouts fit tested viewport widths and project images load', async ({ page
     await expect(image).toHaveJSProperty('complete', true)
     expect(await image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
   }
+})
+
+test('verified project details open without losing the live demo', async ({ page }) => {
+  await page.goto('/')
+  const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Score Companion' }) })
+  await card.getByText('Project details').click()
+  await expect(card.getByText('My contribution')).toBeVisible()
+  await expect(card.getByRole('link', { name: /Live demo/ })).toHaveAttribute('href', 'https://music-companion-513717.web.app')
 })
 
 test('reduced motion keeps content and controls available', async ({ page }) => {
