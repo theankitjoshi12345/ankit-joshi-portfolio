@@ -17,7 +17,7 @@ export const experience = [
 ]
 
 export const projects = [
-  { title: 'SourceWise', role: 'Individual project', period: 'Fall 2026', detail: 'Turns lecture notes, PDFs, images, and audio into study guides and personalized quizzes.', tags: ['React', 'TypeScript', 'FastAPI', 'Gemini API'], live: 'https://sourcewise-pa3.onrender.com', github: '', image: '/projects/sourcewise.png', imageAlt: 'SourceWise welcome screen with Google sign-in' },
+  { title: 'SourceWise', role: 'Individual project', period: 'Fall 2026', detail: 'Turns lecture notes, PDFs, images, and audio into study guides and personalized quizzes.', tags: ['React', 'TypeScript', 'FastAPI', 'Gemini API'], live: 'https://sourcewise-pa3.onrender.com', github: '', image: '/projects/sourcewise-quiz.png', imageAlt: 'SourceWise quiz showing a correct answer and explanation' },
   { title: 'Score Companion', role: 'Tech lead', period: 'Fall 2026', detail: 'Turns sheet music into navigable measures and a private practice library. Built with a four-person team.', tags: ['React', 'Django', 'Firebase', 'Audiveris'], live: 'https://music-companion-513717.web.app', github: 'https://github.com/theankitjoshi12345/music-project', image: '/projects/score-companion.webp', imageAlt: 'Score Companion sheet music viewer with four navigable measures', details: {
     problem: 'Musicians need to locate measures and remember what to revisit without losing their place in a score.',
     solution: 'The app processes uploaded sheet music, supports measure and page navigation, and keeps practice notes in a private library.',
